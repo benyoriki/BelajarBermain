@@ -1,0 +1,55 @@
+/* bagus.css — lapisan tampilan v16 (dimuat paling akhir). Hanya tampilan; ringan (transform/opacity saja). */
+
+/* ---- Konten cadangan sebelum aplikasi siap (juga dibaca crawler) ---- */
+.pre{max-width:34rem;margin:1.2rem auto;padding:1.2rem;text-align:center;border-radius:1.6rem;background:#fff;box-shadow:0 10px 30px #5b3df533}
+.pre-i{max-width:100%;height:auto;border-radius:1rem}
+.pre h1{margin:.6rem 0 .3rem;font-size:1.7rem;color:#3b2a9a}
+.pre p{margin:.3rem 0;color:#4a4a6a;line-height:1.55}
+.pre-s{font-weight:700;color:#7c3aed}
+
+/* ---- Hero beranda & sambutan lebih hidup ---- */
+.wlh,.hero{position:relative;overflow:hidden;isolation:isolate}
+.wlh::before,.hero::before{content:"";position:absolute;z-index:-1;inset:-30% -20% auto auto;width:22rem;height:22rem;border-radius:50%;
+  background:radial-gradient(circle,#ffd96655 0,#ffd96600 65%);animation:bg-glow 6s ease-in-out infinite alternate}
+.wlh::after,.hero::after{content:"⭐ ✨ 🎈 ⭐ 🌈 ✨";position:absolute;z-index:-1;left:0;right:0;top:.5rem;text-align:center;font-size:1.2rem;letter-spacing:1.6rem;opacity:.55;white-space:nowrap;overflow:hidden;animation:bg-float 5s ease-in-out infinite}
+@keyframes bg-glow{to{transform:translate(-2rem,2rem) scale(1.15)}}
+@keyframes bg-float{50%{transform:translateY(-6px)}}
+.wld .sp,.hero .chars .sp{animation:bg-bob 3s ease-in-out infinite}
+.wld .sp:nth-child(2),.hero .chars .sp:nth-child(2){animation-delay:.4s}
+.wld .sp:nth-child(3),.hero .chars .sp:nth-child(3){animation-delay:.8s}
+@keyframes bg-bob{50%{transform:translateY(-8px)}}
+
+/* ---- Galeri 14 permainan (geser) ---- */
+.shw{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.shw::-webkit-scrollbar{display:none}
+.shc{flex:0 0 8.6rem;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.9rem .6rem .8rem;border:0;border-radius:1.5rem;cursor:pointer;font:inherit;color:#26214d;text-align:center;
+  background:#fff;border-bottom:5px solid var(--c);box-shadow:0 12px 22px #3b2a9a22;transition:transform .15s}
+.shc:active{transform:translateY(3px)}
+.shc .ic{width:4.2rem;height:4.2rem;display:grid;place-items:center}
+.shc .ic svg{width:100%;height:100%}
+.shc b{font-family:var(--ff-h,inherit);font-size:.95rem;line-height:1.15}
+.shc small{font-size:.74rem;opacity:.75;line-height:1.25}
+.shh{text-align:center;font-size:.85rem;opacity:.7;margin:-.2rem 0 1rem}
+@media(min-width:900px){.shw{flex-wrap:wrap;justify-content:center;overflow:visible}.shc{flex:0 0 10rem}.shh{display:none}}
+@media(hover:hover){.shc:hover{transform:translateY(-4px) rotate(-1deg)}}
+
+/* ---- Tombol Bagikan WhatsApp ---- */
+.wash{display:flex;justify-content:center;margin:1rem 0}
+.wa{display:inline-flex;align-items:center;gap:.6rem;min-height:3.2rem;padding:0 1.5rem;border-radius:99px;background:linear-gradient(180deg,#34e07a,#16b85b);color:#fff;font-family:var(--ff-h,inherit);font-weight:800;font-size:1.05rem;text-decoration:none;
+  box-shadow:0 4px 0 #0c8a42,0 10px 18px #16b85b55,inset 0 2px 0 #ffffff6a}
+.wa:active{transform:translateY(3px);box-shadow:0 1px 0 #0c8a42}
+
+/* ---- FAQ ---- */
+.faq{display:grid;gap:.6rem;margin-bottom:1.2rem}
+.faq details{background:#fff;border-radius:1.1rem;padding:.2rem 1rem;box-shadow:0 4px 12px #3b2a9a1a}
+.faq summary{cursor:pointer;font-weight:800;padding:.8rem 0;list-style:none;color:#3b2a9a;display:flex;justify-content:space-between;gap:.6rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:#ff8a1f}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 .9rem;line-height:1.55;color:#4a4a6a}
+
+/* ---- Kartu permainan lebih menarik ---- */
+.grid .gc{transition:transform .15s,box-shadow .15s}
+@media(hover:hover){.grid .gc:hover{transform:translateY(-4px) scale(1.02)}}
+
+@media(prefers-reduced-motion:reduce){.wlh::before,.hero::before,.wlh::after,.hero::after,.wld .sp,.hero .chars .sp{animation:none}}
